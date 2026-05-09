@@ -1,0 +1,10 @@
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\bin\Debug\net6.0\RSoft.MacroPad.BLL.deps.json
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\bin\Debug\net6.0\RSoft.MacroPad.BLL.dll
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\bin\Debug\net6.0\RSoft.MacroPad.BLL.pdb
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\RSoft.MacroPad.BLL.csproj.AssemblyReference.cache
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\RSoft.MacroPad.BLL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\RSoft.MacroPad.BLL.csproj.CoreCompileInputs.cache
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\RSoft.MacroPad.BLL.dll
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\refint\RSoft.MacroPad.BLL.dll
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\RSoft.MacroPad.BLL.pdb
+C:\Users\Phivos\Docs\Projets informatiques\MacroPad-reworked\src\RSoft.MacroPad.BLL\obj\Debug\net6.0\ref\RSoft.MacroPad.BLL.dll

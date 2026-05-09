@@ -1,0 +1,405 @@
+﻿<Window x:Class="MacroPad_Reworked.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="RSoft MacroPad"
+        Icon="..\logo.ico"
+        Height="750" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        PreviewKeyDown="MainWindow_PreviewKeyDown">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- HEADER : Choix du layout -->
+        <materialDesign:ColorZone Mode="PrimaryMid" Padding="16" materialDesign:ElevationAssist.Elevation="Dp4">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                    <materialDesign:PackIcon Kind="Keyboard" Width="32" Height="32" VerticalAlignment="Center" />
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="22" FontWeight="Bold" Text="MacroPad Configurator" />
+                </StackPanel>
+                <ComboBox ItemsSource="{Binding Layouts}" SelectedItem="{Binding SelectedLayout, Mode=TwoWay}"
+                          DisplayMemberPath="Name" DockPanel.Dock="Right" Width="250" HorizontalAlignment="Right"
+                          materialDesign:HintAssist.Hint="Active Keyboard Layout" Foreground="White"
+                          Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
+            </DockPanel>
+        </materialDesign:ColorZone>
+
+        <!-- MAIN BODY -->
+        <Grid Grid.Row="1" Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4.5*" />
+                <ColumnDefinition Width="5.5*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- GAUCHE : Visualiseur de Clavier -->
+            <materialDesign:Card Grid.Column="0" Margin="0,0,8,0" Padding="16" UniformCornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <materialDesign:PackIcon Kind="EyeOutline" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                        <TextBlock Margin="8,0,0,0" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryHueMidBrush}" Text="Hardware View" />
+                    </StackPanel>
+
+                    <!-- Dessin Automatique du Clavier -->
+                    <Viewbox Grid.Row="1" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10">
+                        <ItemsControl ItemsSource="{Binding VisualKeys}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas Width="500" Height="500" Background="Transparent" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Width="{Binding Width}" Height="{Binding Height}" Content="{Binding Name}" 
+                                            Command="{Binding DataContext.SelectKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}"
+                                            FontSize="22" FontWeight="Bold" Cursor="Hand">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                                                <Setter Property="Background" Value="#2D2D30"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                                <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="10"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsKnob}" Value="True">
+                                                        <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="100"/>
+                                                        <Setter Property="Background" Value="#1E1E1E"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Viewbox>
+                </Grid>
+            </materialDesign:Card>
+
+            <!-- DROITE : Configuration -->
+            <materialDesign:Card Grid.Column="1" Margin="8,0,0,0" Padding="0" UniformCornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- En-tête de sélection -->
+                    <Border Background="#1E1E1E" Padding="16" CornerRadius="8,8,0,0">
+                        <StackPanel>
+                            <TextBlock Text="TARGET ACTION" FontSize="12" Foreground="Gray" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding SelectedActionText}" FontSize="24" FontWeight="Bold" Foreground="White" Margin="0,4,0,0"/>
+                            
+                            <!-- Sélecteur de direction pour les Knobs (Visible uniquement si IsKnobSelected = True) -->
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <StackPanel.Style>
+                                    <Style TargetType="StackPanel">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsKnobSelected}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Style>
+                                <Button Content="TURN LEFT" Tag="Left" Click="KnobAction_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,8,0" Height="25" FontSize="11"/>
+                                <Button Content="PUSH (CLICK)" Tag="Center" Click="KnobAction_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Margin="0,0,8,0" Height="25" FontSize="11"/>
+                                <Button Content="TURN RIGHT" Tag="Right" Click="KnobAction_Click" Style="{StaticResource MaterialDesignOutlinedButton}" Height="25" FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Les Onglets -->
+                    <TabControl Grid.Row="1" Style="{StaticResource MaterialDesignFilledTabControl}" SelectedIndex="{Binding SelectedTabIndex}">
+                        
+                        <!-- MACRO SEQUENCE -->
+                        <TabItem Header="KEY SEQUENCE">
+                            <StackPanel Margin="24">
+                                <TextBlock Margin="0,0,0,8" FontSize="16" FontWeight="SemiBold" Text="Recorded Sequence" />
+                                
+                                <Border MinHeight="100" Padding="16" Background="#121212" BorderBrush="{DynamicResource MaterialDesignDivider}" BorderThickness="1" CornerRadius="8">
+                                    <ItemsControl ItemsSource="{Binding RecordedSequence}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <materialDesign:Chip Content="{Binding DisplayText}" Margin="0,0,8,8" IsDeletable="False" 
+                                                                     Background="#333333" Foreground="White" FontSize="14" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Border>
+
+                                <StackPanel Margin="0,16,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                                    <Button Command="{Binding ClearMacroCommand}" Margin="0,0,8,0" Content="CLEAR" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="Salmon" BorderBrush="Salmon"/>
+                                    <Button Command="{Binding DeleteLastCommand}" Margin="0,0,16,0" Content="DEL LAST" Style="{StaticResource MaterialDesignOutlinedButton}" />
+                                    <ToggleButton IsChecked="{Binding IsRecording}" Content="REC" Style="{StaticResource MaterialDesignActionToggleButton}" ToolTip="Start/Stop Recording" />
+                                </StackPanel>
+
+                                <TextBlock Margin="0,24,0,8" Text="Execution Delay (ms):" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Slider Minimum="0" Maximum="6000" Value="{Binding Delay}" Width="300" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                    <TextBox Text="{Binding Delay, UpdateSourceTrigger=PropertyChanged}" Width="60" Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </TabItem>
+
+                        <!-- MEDIA KEYS -->
+                        <TabItem Header="MEDIA">
+                            <StackPanel Margin="24">
+                                <TextBlock Margin="0,0,0,16" FontSize="16" FontWeight="SemiBold" Text="Select Media Action" />
+                                <ComboBox ItemsSource="{Binding MediaKeys}" SelectedItem="{Binding SelectedMediaKey}" Width="300" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+                            </StackPanel>
+                        </TabItem>
+
+                        <!-- MOUSE CONTROLS -->
+                        <TabItem Header="MOUSE">
+                            <StackPanel Margin="24">
+                                <TextBlock Margin="0,0,0,16" FontSize="16" FontWeight="SemiBold" Text="Select Mouse Action" />
+                                <ComboBox ItemsSource="{Binding MouseButtons}" SelectedItem="{Binding SelectedMouseButton}" Width="300" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+                            </StackPanel>
+                        </TabItem>
+
+                        <!-- LED CONTROLS -->
+                        <TabItem Header="LEDS">
+                            <StackPanel Margin="24">
+                                <TextBlock Margin="0,0,0,8" FontSize="16" FontWeight="SemiBold" Text="Lighting Mode" />
+                                <ComboBox ItemsSource="{Binding LedModes}" SelectedItem="{Binding SelectedLedMode}" Width="300" HorizontalAlignment="Left" Margin="0,0,0,24" Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+
+                                <TextBlock Margin="0,0,0,8" FontSize="16" FontWeight="SemiBold" Text="Color" />
+                                <ComboBox ItemsSource="{Binding LedColors}" SelectedItem="{Binding SelectedLedColor}" Width="300" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+                            </StackPanel>
+                        </TabItem>
+
+                        <!-- PC SCRIPT -->
+                        <TabItem Header="PC SCRIPT" Foreground="White">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Margin="24,24,24,8" FontSize="16" FontWeight="SemiBold" Text="Configure Script Actions" />
+
+                                <Border Grid.Row="1" Margin="24,0,24,16" Background="#2E2E2E" CornerRadius="4" Padding="12">
+                                    <ScrollViewer>
+                                        <ItemsControl ItemsSource="{Binding CurrentScriptActions}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <materialDesign:Card Margin="0,0,0,12" Padding="16" Background="#1E1E1E" UniformCornerRadius="4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="Auto" />
+                                                                <RowDefinition Height="Auto" />
+                                                            </Grid.RowDefinitions>
+
+                                                            <!-- Sélecteur d'action -->
+                                                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,12">
+                                                                <TextBlock Margin="0,0,0,4" FontSize="12" Foreground="Gray" Text="Action Type" />
+                                                                <ComboBox ItemsSource="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=ActionTypes}" 
+                                                                          SelectedItem="{Binding Type}" Width="200" HorizontalAlignment="Left" Style="{StaticResource MaterialDesignOutlinedComboBox}" />
+                                                            </StackPanel>
+
+                                                            <!-- ZONE DYNAMIQUE (Méthode 100% fiable avec Visibility) -->
+                                                            <Grid Grid.Row="1" Grid.Column="0">
+                                                                
+                                                                <!-- RunAppOrUrl -->
+                                                                <TextBox Text="{Binding Payload}" materialDesign:HintAssist.Hint="App path or URL">
+                                                                    <TextBox.Style>
+                                                                        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="RunAppOrUrl">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBox.Style>
+                                                                </TextBox>
+
+                                                                <!-- TypeText -->
+                                                                <TextBox Text="{Binding Payload}" materialDesign:HintAssist.Hint="Text to type" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="80" VerticalScrollBarVisibility="Auto">
+                                                                    <TextBox.Style>
+                                                                        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="TypeText">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBox.Style>
+                                                                </TextBox>
+
+                                                                <!-- Shortcut -->
+                                                                <TextBox Text="{Binding Payload, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="True" Focusable="True" Tag="ShortcutEditor" Foreground="White" Background="#1E1E1E" materialDesign:HintAssist.Hint="Press Ctrl, Maj, Alt, Win, then a key">
+                                                                    <TextBox.Style>
+                                                                        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignOutlinedTextBox}">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="Shortcut">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBox.Style>
+                                                                </TextBox>
+
+                                                                <!-- Click (Remplacement Garanti 100% Manuel avec ListBox custom) -->
+                                                                <StackPanel>
+                                                                    <StackPanel.Style>
+                                                                        <Style TargetType="StackPanel">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="Click">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </StackPanel.Style>
+                                                                    
+                                                                    <TextBlock Margin="0,0,0,8" Foreground="Gray" Text="Select Mouse Button:" FontSize="12" />
+                                                                    
+                                                                    <ListBox ItemsSource="{Binding MouseButtonOptions}" SelectedItem="{Binding ClickButton}" 
+                                                                             Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                                                        <ListBox.ItemsPanel>
+                                                                            <ItemsPanelTemplate>
+                                                                                <WrapPanel Orientation="Horizontal"/>
+                                                                            </ItemsPanelTemplate>
+                                                                        </ListBox.ItemsPanel>
+                                                                        <ListBox.ItemContainerStyle>
+                                                                            <Style TargetType="ListBoxItem">
+                                                                                <!-- Style manuel pour bypasser totalement MaterialDesign -->
+                                                                                <Setter Property="Margin" Value="0,0,8,8"/>
+                                                                                <Setter Property="Padding" Value="12,8"/>
+                                                                                <Setter Property="Background" Value="#333333"/>
+                                                                                <Setter Property="Foreground" Value="White"/>
+                                                                                <Setter Property="Cursor" Value="Hand"/>
+                                                                                <Setter Property="Template">
+                                                                                    <Setter.Value>
+                                                                                        <ControlTemplate TargetType="ListBoxItem">
+                                                                                            <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                                            </Border>
+                                                                                            <ControlTemplate.Triggers>
+                                                                                                <Trigger Property="IsSelected" Value="True">
+                                                                                                    <Setter Property="Background" Value="{DynamicResource PrimaryHueMidBrush}"/>
+                                                                                                    <Setter Property="Foreground" Value="White"/>
+                                                                                                </Trigger>
+                                                                                                <MultiTrigger>
+                                                                                                    <MultiTrigger.Conditions>
+                                                                                                        <Condition Property="IsMouseOver" Value="True"/>
+                                                                                                        <Condition Property="IsSelected" Value="False"/>
+                                                                                                    </MultiTrigger.Conditions>
+                                                                                                    <Setter Property="Background" Value="#555555"/>
+                                                                                                </MultiTrigger>
+                                                                                            </ControlTemplate.Triggers>
+                                                                                        </ControlTemplate>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                            </Style>
+                                                                        </ListBox.ItemContainerStyle>
+                                                                    </ListBox>
+                                                                </StackPanel>
+
+                                                                <!-- ChangeVolume -->
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <StackPanel.Style>
+                                                                        <Style TargetType="StackPanel">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="ChangeVolume">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </StackPanel.Style>
+                                                                    <TextBlock VerticalAlignment="Center" Margin="0,0,8,0" Foreground="White" Text="Volume Change (%)" />
+                                                                    <TextBox Text="{Binding NumericValue}" Width="80" Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+                                                                </StackPanel>
+
+                                                                <!-- Delay -->
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <StackPanel.Style>
+                                                                        <Style TargetType="StackPanel">
+                                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding Type}" Value="Delay">
+                                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </StackPanel.Style>
+                                                                    <TextBlock VerticalAlignment="Center" Margin="0,0,8,0" Foreground="White" Text="Delay (ms)" />
+                                                                    <TextBox Text="{Binding NumericValue}" Width="80" Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+                                                                </StackPanel>
+
+                                                            </Grid>
+
+                                                            <!-- Delete Button -->
+                                                            <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=RemoveActionCommand}" 
+                                                                    CommandParameter="{Binding}" Style="{StaticResource MaterialDesignFlatButton}" Foreground="Salmon" ToolTip="Remove">
+                                                                <materialDesign:PackIcon Kind="Delete" Width="20" Height="20" />
+                                                            </Button>
+                                                        </Grid>
+                                                    </materialDesign:Card>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+
+                                <!-- Add Action Button -->
+                                <Button Grid.Row="2" Margin="24,0,24,24" HorizontalAlignment="Left" Command="{Binding AddActionCommand}" Content="+ ADD ACTION" 
+                                        Style="{StaticResource MaterialDesignOutlinedButton}" Width="150" />
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </materialDesign:Card>
+        </Grid>
+
+        <!-- FOOTER : Status & Upload -->
+        <Border Grid.Row="2" Padding="16,12" Background="#1E1E1E">
+            <DockPanel>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" DockPanel.Dock="Left">
+                    <materialDesign:PackIcon Kind="{Binding StatusIcon}" Width="24" Height="24" Foreground="{Binding StatusColor}" />
+                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="16" FontWeight="Medium" Text="{Binding StatusText}" Foreground="{Binding StatusColor}"/>
+                </StackPanel>
+
+                <Button Command="{Binding UploadCommand}" DockPanel.Dock="Right" HorizontalAlignment="Right" Content="UPLOAD TO KEYPAD"
+                        Style="{StaticResource MaterialDesignRaisedButton}" materialDesign:ButtonAssist.CornerRadius="6" Height="40" FontSize="16" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

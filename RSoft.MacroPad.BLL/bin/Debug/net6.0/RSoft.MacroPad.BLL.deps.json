@@ -1,0 +1,50 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v6.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v6.0": {
+      "RSoft.MacroPad.BLL/1.0.0": {
+        "dependencies": {
+          "Microsoft.CSharp": "4.7.0",
+          "hidlibrary": "3.3.40"
+        },
+        "runtime": {
+          "RSoft.MacroPad.BLL.dll": {}
+        }
+      },
+      "hidlibrary/3.3.40": {
+        "runtime": {
+          "lib/netstandard2/HidLibrary.dll": {
+            "assemblyVersion": "3.2.49.0",
+            "fileVersion": "3.2.49.0"
+          }
+        }
+      },
+      "Microsoft.CSharp/4.7.0": {}
+    }
+  },
+  "libraries": {
+    "RSoft.MacroPad.BLL/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "hidlibrary/3.3.40": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-8KEiKYk4nmK3OyV+kQr8DwLcl8L+sPUPqENhtWTzQJrhFzGSaKe1F4VDG/bRBSfkbS0AxkM5+AN8xanxsAWfWA==",
+      "path": "hidlibrary/3.3.40",
+      "hashPath": "hidlibrary.3.3.40.nupkg.sha512"
+    },
+    "Microsoft.CSharp/4.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-pTj+D3uJWyN3My70i2Hqo+OXixq3Os2D1nJ2x92FFo6sk8fYS1m1WLNTs0Dc1uPaViH0YvEEwvzddQ7y4rhXmA==",
+      "path": "microsoft.csharp/4.7.0",
+      "hashPath": "microsoft.csharp.4.7.0.nupkg.sha512"
+    }
+  }
+}
