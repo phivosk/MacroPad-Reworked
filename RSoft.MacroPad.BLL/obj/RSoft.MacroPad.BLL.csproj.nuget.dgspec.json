@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj": {}
+    "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj": {
+    "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
+        "projectUniqueName": "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
         "projectName": "RSoft.MacroPad.BLL",
-        "projectPath": "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
+        "projectPath": "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
         "packagesPath": "C:\\Users\\Phivos\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\obj\\",
+        "outputPath": "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

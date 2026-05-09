@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "QBNOypJo4xI=",
+  "dgSpecHash": "4EJYeawQNgs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
+  "projectFilePath": "c:\\Users\\Phivos\\Docs\\Projets informatiques\\MacroPad-Reworked\\MacroPad-Reworked\\RSoft.MacroPad.BLL\\RSoft.MacroPad.BLL.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Phivos\\.nuget\\packages\\hidlibrary\\3.3.40\\hidlibrary.3.3.40.nupkg.sha512",
     "C:\\Users\\Phivos\\.nuget\\packages\\microsoft.csharp\\4.7.0\\microsoft.csharp.4.7.0.nupkg.sha512"

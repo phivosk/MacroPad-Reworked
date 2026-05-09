@@ -18,3 +18,4 @@ C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\R
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\RSoft.MacroPad.BLL\obj\Debug\net9.0\refint\RSoft.MacroPad.BLL.dll
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\RSoft.MacroPad.BLL\obj\Debug\net9.0\RSoft.MacroPad.BLL.pdb
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\RSoft.MacroPad.BLL\obj\Debug\net9.0\ref\RSoft.MacroPad.BLL.dll
+c:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\RSoft.MacroPad.BLL\obj\Debug\net9.0\RSoft.MacroPad.BLL.sourcelink.json

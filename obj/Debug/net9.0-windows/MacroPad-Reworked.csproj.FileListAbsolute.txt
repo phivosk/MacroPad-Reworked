@@ -29,3 +29,4 @@ C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\o
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\obj\Debug\net9.0-windows\MacroPad-Reworked.pdb
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\obj\Debug\net9.0-windows\MacroPad-Reworked.genruntimeconfig.cache
 C:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\obj\Debug\net9.0-windows\ref\MacroPad-Reworked.dll
+c:\Users\Phivos\Docs\Projets informatiques\MacroPad-Reworked\MacroPad-Reworked\obj\Debug\net9.0-windows\MacroPad-Reworked.sourcelink.json

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MacroPad-Reworked")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28fd905c3c153532c8ef19574c40c58394bb3625")]
 [assembly: System.Reflection.AssemblyProductAttribute("MacroPad-Reworked")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MacroPad-Reworked")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
